@@ -55,12 +55,11 @@
                         FacID = GetCellString(row.GetCell(1)) ?? "",
                         FullName = row.GetCell(2)?.ToString() ?? "",
                         Birthday = DateTime.ParseExact(row.GetCell(3)?.ToString() ?? "", "dd/MM/yyyy", CultureInfo.InvariantCulture),
-                        Gen = row.GetCell(4)?.ToString() ?? "",
-                        Address = row.GetCell(5)?.ToString() ?? "",
-                        VaccineName = row.GetCell(6)?.ToString() ?? "",
-                        VaccineDate = DateTime.ParseExact(row.GetCell(7)?.ToString() ?? "", "dd/MM/yyyy", CultureInfo.InvariantCulture),
-                        KHT = row.GetCell(8)?.ToString() ?? "",
-                        EmpName = row.GetCell(9)?.ToString() ?? ""
+                        Address = row.GetCell(4)?.ToString() ?? "",
+                        VaccineName = row.GetCell(5)?.ToString() ?? "",
+                        VaccineDate = DateTime.ParseExact(row.GetCell(6)?.ToString() ?? "", "dd/MM/yyyy", CultureInfo.InvariantCulture),
+                        KHT = row.GetCell(7)?.ToString() ?? "",
+                        EmpName = row.GetCell(8)?.ToString() ?? ""
                     });
                 }
                 catch { }
