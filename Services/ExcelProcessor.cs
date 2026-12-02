@@ -118,6 +118,7 @@
                     {
                         MaTC = GetCellString(row.GetCell(1)) ?? "",
                         HoTen = row.GetCell(3)?.ToString() ?? "",
+                        TenVaccine = row.GetCell(4)?.ToString() ?? ""
                     });
                 }
                 catch { }
