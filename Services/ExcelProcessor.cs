@@ -236,12 +236,12 @@
 
             var ctcGroup = ctc
                 .Where(x => !string.IsNullOrWhiteSpace(x.FacID))
-                .GroupBy(x => BuildKeyByMaTC(x.FacID))
+                .GroupBy(x => BuildKeyByMaTCAndVaccine(x.FacID, x.VaccineName))
                 .ToDictionary(g => g.Key, g => g.ToList());
 
             var qasGroup = qas
                 .Where(x => !string.IsNullOrWhiteSpace(x.MaTC))
-                .GroupBy(x => BuildKeyByMaTC(x.MaTC))
+                .GroupBy(x => BuildKeyByMaTCAndVaccine(x.MaTC, x.TenVaccine))
                 .ToDictionary(g => g.Key, g => g.ToList());
 
             var allKeys = new HashSet<string>(ctcGroup.Keys);
@@ -315,6 +315,14 @@
             if (string.IsNullOrWhiteSpace(maTC)) return "";
 
             return Regex.Replace(maTC, @"[^0-9]", "");
+        }
+
+        private string BuildKeyByMaTCAndVaccine(string maTC, string vaccine)
+        {
+            if (string.IsNullOrWhiteSpace(maTC))
+                return "";
+        
+            return $"{BuildKeyByMaTC(maTC)}|{NormalizeVaccineName(vaccine)}";
         }
 
         private readonly DataFormatter _formatter = new DataFormatter();
